@@ -146,13 +146,26 @@ app.use(cookieParser());
 // Health check
 // Keep this before MongoDB middleware so deployment routing
 // can be tested independently of database connectivity.
-app.get('/api/health', (req, res) => {
-    return res.status(200).json({
-        success: true,
-        message: 'Ketu Cafe API is running',
-        database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
-        environment: process.env.NODE_ENV || 'development'
-    });
+app.get('/api/health', async (req, res) => {
+    try {
+        await connectDB();
+
+        return res.status(200).json({
+            success: true,
+            message: 'Ketu Cafe API is running',
+            database: mongoose.connection.readyState === 1
+                ? 'connected'
+                : 'disconnected',
+            environment: process.env.NODE_ENV
+        });
+
+    } catch (error) {
+        return res.status(503).json({
+            success: false,
+            message: 'Database connection failed',
+            database: 'disconnected'
+        });
+    }
 });
 
 // Connect MongoDB before handling application API requests
