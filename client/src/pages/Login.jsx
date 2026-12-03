@@ -47,7 +47,7 @@ export default function Login() {
       <div className="flex items-center justify-center p-6">
         <form onSubmit={handleSubmit} className="card w-full max-w-md animate-slideUp p-8" noValidate>
           <div className="mb-6 font-display text-2xl font-semibold text-velvet lg:hidden">KETU CAFE</div>
-          <h1 className="font-display text-3xl font-semibold text-velvet">Sign in</h1>
+          <h1 className="font-display text-3xl font-semibold text-velvet">Sign in Now</h1>
           <p className="mt-1 text-sm text-ink/60">Use your admin account to open the billing desk.</p>
 
           <label className="mt-6 block text-sm font-medium" htmlFor="email">Email</label>
